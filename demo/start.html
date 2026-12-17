@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next steps | Staged Intelligence for AI Data Centers</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#020805;--ink:#c9ffdc;--hi:#39ff88;--dim:#5f8f73;--ln:rgba(57,255,136,.16)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) linear-gradient(rgba(57,255,136,.05) 1px,transparent 1px) 0 0/24px 24px,var(--bg) linear-gradient(90deg,rgba(57,255,136,.05) 1px,transparent 1px) 0 0/24px 24px;background-color:var(--bg);color:var(--ink);font:15px/1.65 "JetBrains Mono",ui-monospace,Menlo,monospace}
+main{max-width:760px;margin:0 auto;padding:clamp(24px,5vw,56px) 18px}
+h1{font-size:clamp(24px,5vw,32px);line-height:1.15;color:var(--hi);margin:0 0 6px;text-wrap:balance}
+h2{font-size:16px;color:var(--hi);margin:28px 0 8px}
+p,li{max-width:68ch}
+ul{padding-left:20px}li{margin-bottom:6px}
+.meta{color:var(--dim);font-size:13px;margin:0 0 24px}
+a{color:var(--hi)}
+a:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+footer{border-top:1px solid var(--ln);margin-top:36px;padding-top:12px;color:var(--dim);font-size:12px}
+</style>
+</head>
+<body>
+<main>
+<h1>You're in. Here's what happens next.</h1>
+<p class="meta">Staged Intelligence for AI Data Centers · MKE BIZ TECH LLC</p>
+<p>Thank you for your order. Your receipt comes from the payment provider. Your purchase is covered by our <a href="terms.html">Terms of Service and mutual NDA</a>.</p>
+
+<h2>1. Send your data</h2>
+<p>Reply to your quote email, or write to <a href="mailto:admin@stagedintelligence.tech">admin@stagedintelligence.tech</a>, with these CSV files from the last 2 to 4 weeks, or a secure share link. Nothing in your facility changes and we never connect to your systems.</p>
+<ul>
+<li><b>power.csv</b> (required), one row every 1 to 15 minutes: <code>time, it_kw, facility_kw</code> (optional), <code>cap_kw</code> (optional, your site power limit)</li>
+<li><b>jobs.csv</b> (required), one row per job from your scheduler: <code>job_id, type</code> (training, deadline or batch), <code>submit, start, end, racks, status</code> (completed, failed or cancelled), <code>deadline</code> (deadline jobs), <code>restarts</code> (training jobs), <code>checkpoint_min</code> (training jobs)</li>
+<li><b>temps.csv</b> (optional): <code>time, inlet_c</code></li>
+<li>Also tell us: number of racks, kW per rack at full load, PUE, and your electricity price per kWh.</li>
+</ul>
+<p>Use times like 2026-11-01T00:15:00Z. If a column isn't available, leave it out and say so; we note it in your report.</p>
+
+<h2>2. We analyze</h2>
+<p>Your report usually arrives within 3 weeks of complete data: measured baseline, projected results, yearly value, data checks and method.</p>
+
+<h2>3. Decide on stage 2</h2>
+<p>If the results are worth confirming on live operations, stage 2 (advisory, read-only, your team approves every change) is offered with a pilot agreement. Your stage 1 fee is credited if you sign an ongoing agreement within 60 days.</p>
+<footer>© 2026 MKE BIZ TECH LLC. All rights reserved. <a href="privacy.html">Privacy notice</a> · <a href="terms.html">Terms</a></footer>
+</main>
+</body>
+</html>
