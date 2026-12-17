@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MKE BIZ TECH LLC | Restricted access</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: secure operations terminal; terse, exact, caveats always visible.
+   IDEA: a restricted control-room console watching two facilities live.
+   PICTURE: twin rack grids that run on their own and stay on screen; controls live in tabs.
+   COLOUR and TYPE: black field with fine green grid lines, phosphor green ink, amber for stalls, red for faults; JetBrains Mono.
+   LAYOUT: sign-in gate, then app shell: status bar on top, tab rail on the left (bottom bar on phones), one control panel, facilities fill the rest. */
+:root{color-scheme:dark;--bg:#020805;--pn:rgba(6,22,13,.92);--ink:#c9ffdc;--hi:#39ff88;--mid:#1fa35a;--dim:#5f8f73;--ln:rgba(57,255,136,.16);--amb:#ffb000;--red:#ff3b30}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg) linear-gradient(rgba(57,255,136,.05) 1px,transparent 1px) 0 0/24px 24px,var(--bg) linear-gradient(90deg,rgba(57,255,136,.05) 1px,transparent 1px) 0 0/24px 24px;background-color:var(--bg);color:var(--ink);font:15px/1.55 "JetBrains Mono",ui-monospace,Menlo,monospace;overflow:hidden}
+h1,h2,h3{margin:0;font-weight:700;text-wrap:balance}
+button,input{font:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#gate{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:var(--bg)}
+#rain{position:absolute;inset:0;width:100%;height:100%;opacity:.35}
+.gbox{position:relative;width:min(460px,100%);background:rgba(2,10,6,.94);border:1px solid var(--hi);box-shadow:0 0 0 1px rgba(57,255,136,.2),0 0 40px rgba(57,255,136,.12);padding:28px 24px}
+.gbox .cls{color:var(--red);font-size:13px;margin-bottom:14px;display:flex;justify-content:space-between;gap:8px}
+.gbox h1{font-size:clamp(24px,5vw,32px);line-height:1.1;color:var(--hi)}
+.gbox p{color:var(--dim);font-size:14px;margin:10px 0 18px}
+.gbox label{display:block;font-size:13px;color:var(--ink);margin-bottom:6px}
+.gbox input[type=email],.gbox input[type=text]{width:100%;min-height:48px;padding:10px 12px;background:#000;border:1px solid var(--mid);color:var(--hi);font-size:16px}
+#code{letter-spacing:.5em;text-align:center;font-size:22px}
+.agree{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:13px;color:var(--dim)}
+.agree input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--hi);flex:none}
+.gbtn{width:100%;min-height:48px;background:var(--hi);color:#000;border:0;font-weight:700}
+.gbtn:disabled{opacity:.4;cursor:not-allowed}
+.gmsg{min-height:1.5em;font-size:13px;margin-top:10px;color:var(--amb)}
+.gfoot{margin-top:16px;font-size:12px;color:var(--dim);border-top:1px solid var(--ln);padding-top:10px}
+</style>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gt">
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <div class="gbox">
+    <div class="cls"><span>RESTRICTED</span><span>AUTHORIZED VIEWERS ONLY</span></div>
+    <h1 id="gt">Data center behavior console</h1>
+    <form id="f1">
+      <p>Enter your email. We'll send a one-time access code to open the demo.</p>
+      <label for="em">Work email</label>
+      <input type="email" id="em" required autocomplete="email" placeholder="name@company.com">
+      <div class="agree"><input type="checkbox" id="ag" required><label for="ag" style="margin:0;color:inherit">I agree that this demo is confidential to MKE BIZ TECH LLC. I won't copy, record, redistribute or try to reverse engineer it. I understand the results are illustrative. Access lasts 24 hours on this device, and each sign-in is recorded with my email and the time.</label></div>
+      <button class="gbtn" id="b1" type="submit">Request access code</button>
+    </form>
+    <form id="f2" hidden>
+      <p id="p2">If that email is approved, a code is on its way. It expires in 10 minutes. Once you're in, access lasts 24 hours on this device.</p>
+      <label for="code">Access code</label>
+      <input type="text" id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+      <button class="gbtn" id="b2" type="submit" style="margin-top:14px">Open console</button>
+      <button type="button" id="resend" style="margin-top:10px;width:100%;min-height:44px;background:none;border:1px solid var(--mid);color:var(--ink)">Use a different email or get a new code</button>
+    </form>
+    <div class="gmsg" id="gmg" role="status"></div>
+    <div class="gfoot">Access is granted per person and can be revoked. © 2026 MKE BIZ TECH LLC, Milwaukee.</div>
+  </div>
+</div>
+<script>
+{
+const GATE_URL='https://script.google.com/macros/s/AKfycbxMy5XRoFVnAxPOTvAETFEGNc5wKmBbkW6o790IX6gBQYEu6aPqStsICfyFEs2DyNDh/exec';
+const $=id=>document.getElementById(id),gm=$('gmg');
+const call=async body=>{const r=await fetch(GATE_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});return r.json()};
+function openConsole(html){stopRain();document.open();document.write(html);document.close()}
+const SK='mbt-access-24h';
+const saveSess=(email,j)=>{try{localStorage.setItem(SK,JSON.stringify({email,token:j.token,exp:j.expires}))}catch(_){}};
+const dropSess=()=>{try{localStorage.removeItem(SK)}catch(_){}};
+async function tryResume(){
+  let s=null;try{s=JSON.parse(localStorage.getItem(SK)||'null')}catch(_){}
+  if(!s||!s.token||!s.exp||Date.now()>s.exp){dropSess();return false}
+  gm.textContent='Reopening your session…';
+  try{const j=await call({action:'resume',email:s.email,token:s.token});if(!j.ok||!j.html)throw 0;try{sessionStorage.setItem('mbt-email',s.email)}catch(_){}openConsole(j.html);return true}
+  catch(_){dropSess();gm.textContent='Your 24-hour access has ended. Request a new code to continue.';return false}
+}
+$('f1').addEventListener('submit',async e=>{
+  e.preventDefault();const email=$('em').value.trim();if(!$('ag').checked)return;
+  try{sessionStorage.setItem('mbt-email',email)}catch(_){}
+  $('b1').disabled=true;gm.textContent='Sending code…';
+  try{const j=await call({action:'request',email,agreed:true});if(!j.ok)throw 0;$('f1').hidden=true;$('f2').hidden=false;gm.textContent='';$('code').focus()}
+  catch(_){gm.textContent='Could not send a code right now. Check the email and try again.';$('b1').disabled=false}
+});
+$('f2').addEventListener('submit',async e=>{
+  e.preventDefault();$('b2').disabled=true;gm.textContent='Checking…';
+  try{const j=await call({action:'verify',email:$('em').value.trim(),code:$('code').value.replace(/\D/g,'')});
+    if(!j.ok||!j.html)throw 0;saveSess($('em').value.trim().toLowerCase(),j);openConsole(j.html)}
+  catch(_){gm.textContent='That code did not work or has expired. Request a new one if needed.';$('b2').disabled=false}
+});
+$('resend').addEventListener('click',()=>{$('f2').hidden=true;$('f1').hidden=false;$('b1').disabled=false;$('b2').disabled=false;$('code').value='';gm.textContent=''});
+const cv=$('rain'),cx=cv.getContext('2d');let drops=[],rainT=null;
+function sizeRain(){cv.width=cv.clientWidth;cv.height=cv.clientHeight;drops=Array.from({length:Math.ceil(cv.width/16)},()=>Math.random()*-50)}
+function rain(){cx.fillStyle='rgba(2,8,5,.12)';cx.fillRect(0,0,cv.width,cv.height);cx.fillStyle='#39ff88';cx.font='14px JetBrains Mono, monospace';
+  drops.forEach((d,i)=>{cx.fillText(Math.random()<.5?'0':'1',i*16,d*16);drops[i]=d*16>cv.height&&Math.random()>.975?0:d+1})}
+function stopRain(){if(rainT)clearInterval(rainT);rainT=null}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){sizeRain();addEventListener('resize',sizeRain);rainT=setInterval(rain,60)}
+tryResume();
+}
+</script>
+</body>
+</html>
