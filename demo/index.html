@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MKE BIZ TECH LLC | Restricted access</title>
+<title>Staged Intelligence for AI Data Centers | Restricted access</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -45,12 +45,12 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
   <canvas id="rain" aria-hidden="true"></canvas>
   <div class="gbox">
     <div class="cls"><span>RESTRICTED</span><span>AUTHORIZED VIEWERS ONLY</span></div>
-    <h1 id="gt">Data center behavior console</h1>
+    <h1 id="gt">Staged Intelligence for AI Data Centers</h1>
     <form id="f1">
       <p>Enter your email. We'll send a one-time access code to open the demo.</p>
       <label for="em">Work email</label>
       <input type="email" id="em" required autocomplete="email" placeholder="name@company.com">
-      <div class="agree"><input type="checkbox" id="ag" required><label for="ag" style="margin:0;color:inherit">I agree that this demo is confidential to MKE BIZ TECH LLC. I won't copy, record, redistribute or try to reverse engineer it. I understand the results are illustrative. Access lasts 24 hours on this device, and each sign-in is recorded with my email and the time.</label></div>
+      <div class="agree"><input type="checkbox" id="ag" required><label for="ag" style="margin:0;color:inherit">I agree that this demo is confidential to MKE BIZ TECH LLC. I won't copy, record, redistribute or try to reverse engineer it. I understand the results are illustrative. Access lasts 24 hours on this device, and each sign-in is recorded with my email and the time, as described in the <a href="privacy.html" target="_blank" rel="noopener" style="color:var(--hi)">privacy notice</a>.</label></div>
       <button class="gbtn" id="b1" type="submit">Request access code</button>
     </form>
     <form id="f2" hidden>
@@ -61,12 +61,12 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
       <button type="button" id="resend" style="margin-top:10px;width:100%;min-height:44px;background:none;border:1px solid var(--mid);color:var(--ink)">Use a different email or get a new code</button>
     </form>
     <div class="gmsg" id="gmg" role="status"></div>
-    <div class="gfoot">Access is granted per person and can be revoked. © 2026 MKE BIZ TECH LLC, Milwaukee.</div>
+    <div class="gfoot">Access is granted per person and can be revoked. © 2026 MKE BIZ TECH LLC, Milwaukee. All rights reserved. <a href="privacy.html" target="_blank" rel="noopener" style="color:var(--hi)">Privacy notice</a></div>
   </div>
 </div>
 <script>
 {
-const GATE_URL='https://script.google.com/macros/s/AKfycbxMy5XRoFVnAxPOTvAETFEGNc5wKmBbkW6o790IX6gBQYEu6aPqStsICfyFEs2DyNDh/exec';
+const GATE_URL='https://script.google.com/macros/s/AKfycbxT1_bUgk0GNZLn5j95xdJVtug7qSXxdUdbSrwft2z30CnSW_hVSbfAfg4GXk11-8mqDQ/exec';
 const $=id=>document.getElementById(id),gm=$('gmg');
 const call=async body=>{const r=await fetch(GATE_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});return r.json()};
 function openConsole(html){stopRain();document.open();document.write(html);document.close()}
